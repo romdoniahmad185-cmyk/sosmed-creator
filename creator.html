@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Creator Studio</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f5f7;
+    color:#111827;
+}
+
+/* HEADER */
+.header{
+    height:64px;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+    background:white;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#2563eb;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:#f3f4f6;
+    cursor:pointer;
+    font-size:17px;
+}
+
+/* LAYOUT */
+.layout{
+    display:flex;
+    padding-top:64px;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:235px;
+    position:fixed;
+    top:64px;
+    bottom:0;
+    left:0;
+    background:white;
+    border-right:1px solid #e5e7eb;
+    padding:18px 12px;
+}
+
+.creator-box{
+    padding:14px;
+    background:#f8fafc;
+    border-radius:15px;
+    margin-bottom:18px;
+}
+
+.creator-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#111827;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    margin-bottom:9px;
+}
+
+.creator-name{
+    font-weight:900;
+}
+
+.creator-role{
+    font-size:11px;
+    color:#6b7280;
+    margin-top:3px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu button{
+    width:100%;
+    border:0;
+    background:transparent;
+    text-align:left;
+    padding:12px 13px;
+    border-radius:11px;
+    cursor:pointer;
+    font-size:14px;
+    color:#4b5563;
+    font-weight:700;
+}
+
+.menu button:hover,
+.menu button.active{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+/* CONTENT */
+.content{
+    margin-left:235px;
+    width:calc(100% - 235px);
+    padding:25px;
+    max-width:1250px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.page-desc{
+    color:#6b7280;
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+/* DASHBOARD CARDS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.stat-card{
+    background:white;
+    padding:18px;
+    border-radius:17px;
+    border:1px solid #e5e7eb;
+}
+
+.stat-icon{
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.stat-number{
+    font-size:25px;
+    font-weight:900;
+}
+
+.stat-label{
+    color:#6b7280;
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* QUICK ACTION */
+.quick{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:25px;
+}
+
+.quick-card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:17px;
+    padding:20px;
+    cursor:pointer;
+}
+
+.quick-card:hover{
+    border-color:#2563eb;
+}
+
+.quick-icon{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.quick-card strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.quick-card span{
+    font-size:12px;
+    color:#6b7280;
+}
+
+/* PANEL */
+.panel{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.panel-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:17px;
+}
+
+.panel-title h2{
+    font-size:18px;
+}
+
+/* FORM */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    padding:11px 12px;
+    outline:none;
+    font-family:inherit;
+    background:white;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#2563eb;
+}
+
+/* UPLOAD */
+.upload-box{
+    border:2px dashed #d1d5db;
+    border-radius:15px;
+    padding:35px 20px;
+    text-align:center;
+    cursor:pointer;
+    background:#fafafa;
+}
+
+.upload-box:hover{
+    border-color:#2563eb;
+    background:#eff6ff;
+}
+
+.upload-icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.upload-box strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.upload-box small{
+    color:#6b7280;
+}
+
+/* BUTTON */
+.primary{
+    border:0;
+    background:#2563eb;
+    color:white;
+    padding:11px 18px;
+    border-radius:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.secondary{
+    border:0;
+    background:#f3f4f6;
+    color:#111827;
+    padding:11px 18px;
+    border-radius:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.danger{
+    border:0;
+    background:#fee2e2;
+    color:#dc2626;
+    padding:8px 11px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* PREVIEW */
+.preview{
+    display:none;
+    margin-top:15px;
+    background:#111;
+    border-radius:15px;
+    overflow:hidden;
+    max-width:500px;
+}
+
+.preview img,
+.preview video{
+    width:100%;
+    max-height:400px;
+    object-fit:contain;
+    display:block;
+}
+
+/* CONTENT GRID */
+.content-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.content-card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.content-media{
+    aspect-ratio:16/9;
+    background:#111827;
+    position:relative;
+    overflow:hidden;
+}
+
+.content-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.content-media .play{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:rgba(0,0,0,.65);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.content-body{
+    padding:13px;
+}
+
+.content-title{
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+.content-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:11px;
+    color:#6b7280;
+}
+
+.platform{
+    display:inline-block;
+    padding:4px 7px;
+    border-radius:6px;
+    background:#f3f4f6;
+    font-weight:800;
+}
+
+.content-actions{
+    display:flex;
+    gap:7px;
+    margin-top:11px;
+}
+
+.content-actions button{
+    flex:1;
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:3000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal.open{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:20px;
+    padding:20px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    border:0;
+    background:#f3f4f6;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+.mobile-bottom{
+    display:none;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .content{
+        margin-left:0;
+        width:100%;
+        padding:18px 14px 90px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .quick{
+        grid-template-columns:1fr;
+    }
+
+    .content-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .mobile-bottom{
+        position:fixed;
+        left:0;
+        right:0;
+        bottom:0;
+        height:67px;
+        background:white;
+        border-top:1px solid #e5e7eb;
+        z-index:2000;
+        display:flex;
+        align-items:center;
+        justify-content:space-around;
+    }
+
+    .mobile-bottom button{
+        border:0;
+        background:none;
+        font-size:10px;
+        color:#6b7280;
+    }
+
+    .mobile-bottom button div{
+        font-size:21px;
+        margin-bottom:3px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .content-grid{
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+    }
+
+    .content-title{
+        font-size:13px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        Creator<span>Studio</span>
+    </div>
+
+    <div class="header-right">
+
+        <button class="icon-btn">
+            🔔
+        </button>
+
+        <button
+            class="icon-btn"
+            onclick="openPage('chat')"
+        >
+            💬
+        </button>
+
+        <button class="icon-btn">
+            👤
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="creator-box">
+
+            <div class="creator-avatar">
+                A
+            </div>
+
+            <div class="creator-name">
+                Creator A
+            </div>
+
+            <div class="creator-role">
+                Creator Studio
+            </div>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <button
+                class="active"
+                onclick="openPage('dashboard',this)"
+            >
+                🏠 Dashboard
+            </button>
+
+            <button
+                onclick="openPage('upload',this)"
+            >
+                ⬆️ Upload Konten
+            </button>
+
+            <button
+                onclick="openPage('collection',this)"
+            >
+                🗂️ Koleksi
+            </button>
+
+            <button
+                onclick="openPage('social',this)"
+            >
+                🔗 Platform
+            </button>
+
+            <button
+                onclick="openPage('chat',this)"
+            >
+                💬 Chat Viewer
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- CONTENT -->
+    <main class="content">
+
+
+        <!-- DASHBOARD -->
+        <section
+            id="dashboard"
+            class="page active"
+        >
+
+            <h1 class="page-title">
+                Dashboard
+            </h1>
+
+            <p class="page-desc">
+                Kelola seluruh koleksi dan konten Creator.
+            </p>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🖼️
+                    </div>
+
+                    <div
+                        id="photoCount"
+                        class="stat-number"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-label">
+                        Foto
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎬
+                    </div>
+
+                    <div
+                        id="videoCount"
+                        class="stat-number"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-label">
+                        Video
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔗
+                    </div>
+
+                    <div
+                        id="socialCount"
+                        class="stat-number"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-label">
+                        Link Platform
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👁️
+                    </div>
+
+                    <div class="stat-number">
+                        0
+                    </div>
+
+                    <div class="stat-label">
+                        Viewer
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick">
+
+                <div
+                    class="quick-card"
+                    onclick="openPage('upload')"
+                >
+
+                    <div class="quick-icon">
+                        📷
+                    </div>
+
+                    <strong>
+                        Upload Foto
+                    </strong>
+
+                    <span>
+                        Tambahkan foto ke koleksi.
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="quick-card"
+                    onclick="openPage('upload')"
+                >
+
+                    <div class="quick-icon">
+                        🎬
+                    </div>
+
+                    <strong>
+                        Upload Video
+                    </strong>
+
+                    <span>
+                        Tambahkan video pribadi.
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="quick-card"
+                    onclick="openPage('social')"
+                >
+
+                    <div class="quick-icon">
+                        🔗
+                    </div>
+
+                    <strong>
+                        Tambah Link
+                    </strong>
+
+                    <span>
+                        YouTube, TikTok atau Instagram.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <h2>
+                        Koleksi Terbaru
+                    </h2>
+
+                    <button
+                        class="secondary"
+                        onclick="openPage('collection')"
+                    >
+                        Lihat Semua
+                    </button>
+
+                </div>
+
+                <div
+                    id="dashboardGrid"
+                    class="content-grid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- UPLOAD -->
+        <section
+            id="upload"
+            class="page"
+        >
+
+            <h1 class="page-title">
+                Upload Konten
+            </h1>
+
+            <p class="page-desc">
+                Tambahkan foto atau video pribadi ke koleksi Creator.
+            </p>
+
+
+            <div class="panel">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Jenis Konten
+                        </label>
+
+                        <select id="uploadType">
+
+                            <option value="photo">
+                                🖼️ Foto
+                            </option>
+
+                            <option value="video">
+                                🎬 Video
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Judul
+                        </label>
+
+                        <input
+                            id="uploadTitle"
+                            placeholder="Judul konten..."
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            File
+                        </label>
+
+                        <label class="upload-box">
+
+                            <div class="upload-icon">
+                                ⬆️
+                            </div>
+
+                            <strong>
+                                Pilih foto atau video
+                            </strong>
+
+                            <small>
+                                File belum diupload ke cloud pada versi tester.
+                            </small>
+
+                            <input
+                                id="fileInput"
+                                type="file"
+                                accept="image/*,video/*"
+                                hidden
+                                onchange="previewFile(event)"
+                            >
+
+                        </label>
+
+
+                        <div
+                            id="preview"
+                            class="preview"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Deskripsi
+                        </label>
+
+                        <textarea
+                            id="uploadDescription"
+                            placeholder="Tulis deskripsi..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    onclick="saveUpload()"
+                >
+                    Publikasikan ke Koleksi
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- COLLECTION -->
+        <section
+            id="collection"
+            class="page"
+        >
+
+            <h1 class="page-title">
+                Koleksi
+            </h1>
+
+            <p class="page-desc">
+                Semua foto dan video pribadi Creator.
+            </p>
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <h2>
+                        Foto & Video
+                    </h2>
+
+                    <button
+                        class="primary"
+                        onclick="openPage('upload')"
+                    >
+                        + Tambah
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="collectionGrid"
+                    class="content-grid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SOCIAL -->
+        <section
+            id="social"
+            class="page"
+        >
+
+            <h1 class="page-title">
+                Platform
+            </h1>
+
+            <p class="page-desc">
+                Masukkan link konten dari YouTube, TikTok atau Instagram.
+            </p>
+
+
+            <div class="panel">
+
+                <div class="form-group">
+
+                    <label>
+                        Platform
+                    </label>
+
+                    <select id="platform">
+
+                        <option value="youtube">
+                            ▶️ YouTube
+                        </option>
+
+                        <option value="tiktok">
+                            🎵 TikTok
+                        </option>
+
+                        <option value="instagram">
+                            📸 Instagram
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Judul
+                    </label>
+
+                    <input
+                        id="socialTitle"
+                        placeholder="Judul konten..."
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Link
+                    </label>
+
+                    <input
+                        id="socialLink"
+                        placeholder="Tempel link di sini..."
+                    >
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    onclick="saveSocial()"
+                >
+                    Tambahkan ke Viewer
+                </button>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h2>
+                        Link Aktif
+                    </h2>
+                </div>
+
+                <div
+                    id="socialGrid"
+                    class="content-grid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CHAT -->
+        <section
+            id="chat"
+            class="page"
+        >
+
+            <h1 class="page-title">
+                Chat Viewer
+            </h1>
+
+            <p class="page-desc">
+                Pesan dari Viewer kepada Creator.
+            </p>
+
+
+            <div class="panel">
+
+                <div
+                    id="creatorChat"
+                    style="
+                    height:400px;
+                    overflow-y:auto;
+                    background:#f8fafc;
+                    padding:15px;
+                    border-radius:12px;
+                    "
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MOBILE NAV -->
+<nav class="mobile-bottom">
+
+    <button
+        onclick="openPage('dashboard')"
+    >
+        <div>🏠</div>
+        Dashboard
+    </button>
+
+    <button
+        onclick="openPage('upload')"
+    >
+        <div>⬆️</div>
+        Upload
+    </button>
+
+    <button
+        onclick="openPage('collection')"
+    >
+        <div>🗂️</div>
+        Koleksi
+    </button>
+
+    <button
+        onclick="openPage('social')"
+    >
+        <div>🔗</div>
+        Link
+    </button>
+
+    <button
+        onclick="openPage('chat')"
+    >
+        <div>💬</div>
+        Chat
+    </button>
+
+</nav>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let collection = JSON.parse(
+    localStorage.getItem(
+        "creator_collection"
+    ) || "[]"
+);
+
+
+let socialPosts = JSON.parse(
+    localStorage.getItem(
+        "creator_social"
+    ) || "[]"
+);
+
+
+let chats = [
+
+    {
+        sender:"viewer",
+        text:"Halo Creator 👋"
+    },
+
+    {
+        sender:"creator",
+        text:"Halo, terima kasih sudah berkunjung."
+    },
+
+    {
+        sender:"viewer",
+        text:"Koleksinya keren!"
+    }
+
+];
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function openPage(
+    page,
+    button=null
+){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(
+            p =>
+            p.classList.remove(
+                "active"
+            )
+        );
+
+
+    const target =
+        document.getElementById(
+            page
+        );
+
+
+    if(target){
+        target.classList.add(
+            "active"
+        );
+    }
+
+
+    document
+        .querySelectorAll(".menu button")
+        .forEach(
+            b =>
+            b.classList.remove(
+                "active"
+            )
+        );
+
+
+    if(button){
+        button.classList.add(
+            "active"
+        );
+    }
+
+
+    renderAll();
+
+    window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   FILE PREVIEW
+===================================================== */
+
+function previewFile(event){
+
+    const file =
+        event.target.files[0];
+
+
+    if(!file) return;
+
+
+    const preview =
+        document.getElementById(
+            "preview"
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            file
+        );
+
+
+    preview.style.display =
+        "block";
+
+
+    if(file.type.startsWith("image")){
+
+        preview.innerHTML = `
+            <img
+                src="${url}"
+                alt="Preview"
+            >
+        `;
+
+    }else{
+
+        preview.innerHTML = `
+            <video
+                src="${url}"
+                controls
+            ></video>
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE UPLOAD
+===================================================== */
+
+function saveUpload(){
+
+    const type =
+        document.getElementById(
+            "uploadType"
+        ).value;
+
+
+    const title =
+        document.getElementById(
+            "uploadTitle"
+        ).value.trim();
+
+
+    const description =
+        document.getElementById(
+            "uploadDescription"
+        ).value.trim();
+
+
+    const file =
+        document.getElementById(
+            "fileInput"
+        ).files[0];
+
+
+    if(!title){
+
+        alert(
+            "Masukkan judul konten."
+        );
+
+        return;
+    }
+
+
+    if(!file){
+
+        alert(
+            "Pilih file terlebih dahulu."
+        );
+
+        return;
+    }
+
+
+    const url =
+        URL.createObjectURL(
+            file
+        );
+
+
+    const item = {
+
+        id:Date.now(),
+
+        type:type,
+
+        title:title,
+
+        description:description,
+
+        image:url,
+
+        fileName:file.name,
+
+        date:new Date()
+            .toLocaleDateString(
+                "id-ID"
+            )
+
+    };
+
+
+    collection.unshift(
+        item
+    );
+
+
+    localStorage.setItem(
+        "creator_collection",
+        JSON.stringify(
+            collection
+        )
+    );
+
+
+    alert(
+        "Konten berhasil ditambahkan ke koleksi."
+    );
+
+
+    document.getElementById(
+        "uploadTitle"
+    ).value="";
+
+
+    document.getElementById(
+        "uploadDescription"
+    ).value="";
+
+
+    document.getElementById(
+        "fileInput"
+    ).value="";
+
+
+    document.getElementById(
+        "preview"
+    ).style.display="none";
+
+
+    renderAll();
+
+
+    openPage(
+        "collection"
+    );
+
+}
+
+
+/* =====================================================
+   SOCIAL
+===================================================== */
+
+function detectPlatform(url){
+
+    url =
+        url.toLowerCase();
+
+
+    if(
+        url.includes(
+            "youtube.com"
+        ) ||
+        url.includes(
+            "youtu.be"
+        )
+    ){
+        return "youtube";
+    }
+
+
+    if(
+        url.includes(
+            "tiktok.com"
+        )
+    ){
+        return "tiktok";
+    }
+
+
+    if(
+        url.includes(
+            "instagram.com"
+        )
+    ){
+        return "instagram";
+    }
+
+
+    return null;
+
+}
+
+
+function saveSocial(){
+
+    const title =
+        document.getElementById(
+            "socialTitle"
+        ).value.trim();
+
+
+    const link =
+        document.getElementById(
+            "socialLink"
+        ).value.trim();
+
+
+    if(!title || !link){
+
+        alert(
+            "Judul dan link wajib diisi."
+        );
+
+        return;
+    }
+
+
+    const detected =
+        detectPlatform(
+            link
+        );
+
+
+    if(!detected){
+
+        alert(
+            "Link harus YouTube, TikTok atau Instagram."
+        );
+
+        return;
+    }
+
+
+    const item = {
+
+        id:Date.now(),
+
+        platform:detected,
+
+        title:title,
+
+        link:link,
+
+        date:new Date()
+            .toLocaleDateString(
+                "id-ID"
+            )
+
+    };
+
+
+    socialPosts.unshift(
+        item
+    );
+
+
+    localStorage.setItem(
+        "creator_social",
+        JSON.stringify(
+            socialPosts
+        )
+    );
+
+
+    document.getElementById(
+        "socialTitle"
+    ).value="";
+
+
+    document.getElementById(
+        "socialLink"
+    ).value="";
+
+
+    alert(
+        "Link berhasil ditambahkan."
+    );
+
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   RENDER COLLECTION
+===================================================== */
+
+function renderCollection(){
+
+    const grid =
+        document.getElementById(
+            "collectionGrid"
+        );
+
+
+    const dashboard =
+        document.getElementById(
+            "dashboardGrid"
+        );
+
+
+    const html =
+        collection.length
+
+        ?
+
+        collection.map(
+            createCollectionCard
+        ).join("")
+
+        :
+
+        `
+            <div
+                style="
+                grid-column:1/-1;
+                padding:50px;
+                text-align:center;
+                color:#9ca3af;
+                "
+            >
+                Belum ada koleksi.
+            </div>
+        `;
+
+
+    grid.innerHTML =
+        html;
+
+
+    dashboard.innerHTML =
+        collection
+        .slice(0,3)
+        .map(
+            createCollectionCard
+        )
+        .join("");
+
+}
+
+
+function createCollectionCard(
+    item
+){
+
+    return `
+
+        <article
+            class="content-card"
+        >
+
+            <div
+                class="content-media"
+            >
+
+                <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                >
+
+                ${
+                    item.type === "video"
+
+                    ?
+
+                    `<div class="play">
+                        ▶
+                    </div>`
+
+                    :
+
+                    ""
+                }
+
+            </div>
+
+
+            <div
+                class="content-body"
+            >
+
+                <div
+                    class="content-title"
+                >
+                    ${item.title}
+                </div>
+
+
+                <div
+                    class="content-meta"
+                >
+
+                    <span>
+                        ${item.date}
+                    </span>
+
+                    <span
+                        class="platform"
+                    >
+                        ${
+                            item.type === "video"
+                            ? "VIDEO"
+                            : "FOTO"
+                        }
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="content-actions"
+                >
+
+                    <button
+                        class="secondary"
+                        onclick="
+                            previewContent(
+                                ${item.id}
+                            )
+                        "
+                    >
+                        Lihat
+                    </button>
+
+
+                    <button
+                        class="danger"
+                        onclick="
+                            deleteCollection(
+                                ${item.id}
+                            )
+                        "
+                    >
+                        Hapus
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+function deleteCollection(id){
+
+    if(
+        !confirm(
+            "Hapus konten ini?"
+        )
+    ){
+        return;
+    }
+
+
+    collection =
+        collection.filter(
+            item =>
+            item.id !== id
+        );
+
+
+    localStorage.setItem(
+        "creator_collection",
+        JSON.stringify(
+            collection
+        )
+    );
+
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   SOCIAL RENDER
+===================================================== */
+
+function renderSocial(){
+
+    const grid =
+        document.getElementById(
+            "socialGrid"
+        );
+
+
+    grid.innerHTML =
+
+        socialPosts.length
+
+        ?
+
+        socialPosts.map(
+            item => `
+
+                <article
+                    class="content-card"
+                >
+
+                    <div
+                        class="content-media"
+                    >
+
+                        <div
+                            style="
+                            width:100%;
+                            height:100%;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            color:white;
+                            font-size:40px;
+                            "
+                        >
+
+                            ${
+                                item.platform ===
+                                "youtube"
+                                ? "▶️"
+                                :
+                                item.platform ===
+                                "tiktok"
+                                ? "🎵"
+                                : "📸"
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="content-body"
+                    >
+
+                        <div
+                            class="content-title"
+                        >
+                            ${item.title}
+                        </div>
+
+
+                        <div
+                            class="content-meta"
+                        >
+
+                            <span>
+                                ${item.date}
+                            </span>
+
+                            <span
+                                class="platform"
+                            >
+                                ${item.platform}
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="content-actions"
+                        >
+
+                            <button
+                                class="secondary"
+                                onclick="
+                                    window.open(
+                                        '${item.link}',
+                                        '_blank'
+                                    )
+                                "
+                            >
+                                Buka
+                            </button>
+
+
+                            <button
+                                class="danger"
+                                onclick="
+                                    deleteSocial(
+                                        ${item.id}
+                                    )
+                                "
+                            >
+                                Hapus
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `
+        ).join("")
+
+        :
+
+        `
+            <div
+                style="
+                grid-column:1/-1;
+                padding:50px;
+                text-align:center;
+                color:#9ca3af;
+                "
+            >
+                Belum ada link platform.
+            </div>
+        `;
+
+}
+
+
+function deleteSocial(id){
+
+    if(
+        !confirm(
+            "Hapus link ini?"
+        )
+    ){
+        return;
+    }
+
+
+    socialPosts =
+        socialPosts.filter(
+            item =>
+            item.id !== id
+        );
+
+
+    localStorage.setItem(
+        "creator_social",
+        JSON.stringify(
+            socialPosts
+        )
+    );
+
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+function renderStats(){
+
+    const photos =
+        collection.filter(
+            x =>
+            x.type === "photo"
+        ).length;
+
+
+    const videos =
+        collection.filter(
+            x =>
+            x.type === "video"
+        ).length;
+
+
+    document.getElementById(
+        "photoCount"
+    ).textContent =
+        photos;
+
+
+    document.getElementById(
+        "videoCount"
+    ).textContent =
+        videos;
+
+
+    document.getElementById(
+        "socialCount"
+    ).textContent =
+        socialPosts.length;
+
+}
+
+
+/* =====================================================
+   CONTENT PREVIEW
+===================================================== */
+
+function previewContent(id){
+
+    const item =
+        collection.find(
+            x =>
+            x.id === id
+        );
+
+
+    if(!item) return;
+
+
+    if(item.type === "video"){
+
+        window.open(
+            item.image,
+            "_blank"
+        );
+
+    }else{
+
+        window.open(
+            item.image,
+            "_blank"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+function renderChat(){
+
+    const box =
+        document.getElementById(
+            "creatorChat"
+        );
+
+
+    box.innerHTML =
+        chats
+        .map(
+            message => `
+
+                <div
+                    style="
+                    max-width:75%;
+                    padding:10px 13px;
+                    margin-bottom:10px;
+                    border-radius:14px;
+                    ${
+                        message.sender ===
+                        "viewer"
+
+                        ?
+
+                        `
+                        background:white;
+                        border:1px solid #e5e7eb;
+                        `
+
+                        :
+
+                        `
+                        margin-left:auto;
+                        background:#2563eb;
+                        color:white;
+                        `
+                    }
+                    "
+                >
+
+                    ${
+                        message.sender ===
+                        "viewer"
+                        ? "👤 Viewer"
+                        : "⭐ Creator"
+                    }
+
+                    <br>
+
+                    ${message.text}
+
+                </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   RENDER ALL
+===================================================== */
+
+function renderAll(){
+
+    renderCollection();
+
+    renderSocial();
+
+    renderStats();
+
+    renderChat();
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+renderAll();
+
+</script>
+
+</body>
+</html>
